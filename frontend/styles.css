@@ -750,3 +750,636 @@ body {
 .events-container::-webkit-scrollbar-thumb:hover {
     background: var(--text-secondary);
 }
+
+/* ==================== 标签页导航 ==================== */
+.tab-nav {
+    display: flex;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.tab-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-item:hover {
+    color: var(--primary-color);
+    background: var(--primary-light);
+}
+
+.tab-item.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    background: linear-gradient(to bottom, var(--primary-light), transparent);
+}
+
+.tab-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ==================== 频谱图样式 ==================== */
+.spectrogram-card {
+    position: relative;
+}
+
+.spectrogram-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+#spectrogramCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.spectrogram-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.spectrogram-event {
+    position: absolute;
+    bottom: 0;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.7);
+    border-top: 3px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.spectrogram-event:hover {
+    height: 40px;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.spectrogram-event-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 0.5rem;
+}
+
+.spectrogram-axes {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.freq-axis, .time-axis {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.freq-ticks, .time-ticks {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 0.7rem;
+    color: var(--text-light);
+}
+
+.axis-label {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* ==================== 训练控制样式 ==================== */
+.training-control-section .card {
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+}
+
+.training-config {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.config-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.config-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.config-item label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.config-item input {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    transition: all var(--transition-fast);
+    background: var(--bg-secondary);
+}
+
+.config-item input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.training-status {
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--primary-color);
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.status-row:last-child {
+    border-bottom: none;
+}
+
+.status-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.status-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.training-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-train-start, .btn-train-stop {
+    flex: 1;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all var(--transition-fast);
+}
+
+.btn-train-start {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-hover) 100%);
+    color: white;
+}
+
+.btn-train-start:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-train-stop {
+    background: linear-gradient(135deg, var(--danger-color) 0%, #dc2626 100%);
+    color: white;
+}
+
+.btn-train-stop:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-train-start:disabled, .btn-train-stop:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* ==================== 图表样式 ==================== */
+.training-metrics-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.chart-card {
+    margin-bottom: 0;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ==================== 训练日志样式 ==================== */
+.log-container {
+    max-height: 300px;
+    overflow-y: auto;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+}
+
+.log-entry {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+    line-height: 1.5;
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+.log-timestamp {
+    color: var(--text-light);
+    margin-right: 0.5rem;
+}
+
+.log-level {
+    font-weight: 600;
+    padding: 0.125rem 0.375rem;
+    border-radius: 3px;
+    margin-right: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.log-level.info {
+    background: var(--primary-light);
+    color: var(--primary-color);
+}
+
+.log-level.success {
+    background: #d1fae5;
+    color: var(--secondary-color);
+}
+
+.log-level.warning {
+    background: #fef3c7;
+    color: var(--warning-color);
+}
+
+.log-level.error {
+    background: #fee2e2;
+    color: var(--danger-color);
+}
+
+.log-message {
+    color: var(--text-primary);
+}
+
+.log-empty {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-light);
+}
+
+/* ==================== TensorBoard模拟样式 ==================== */
+.tensorboard-mock {
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.tensorboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tensorboard-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.tensorboard-run {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    background: var(--primary-light);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+.tensorboard-tags {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tag-item {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.tag-item:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.tag-item.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.tensorboard-content {
+    padding: 2rem;
+    min-height: 200px;
+}
+
+.tensorboard-info {
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.tensorboard-info p {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.tensorboard-note {
+    font-size: 0.85rem !important;
+    color: var(--text-light) !important;
+}
+
+/* ==================== 数据页面样式 ==================== */
+.dataset-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.dataset-stat-card {
+    padding: 1rem;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    text-align: center;
+    border-left: 4px solid var(--primary-color);
+}
+
+.dataset-stat-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.dataset-stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.event-classes-section .card {
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+}
+
+.event-classes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.event-class-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.event-class-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.event-class-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.event-class-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.generation-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-item {
+    padding: 1.25rem;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+}
+
+.info-item h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-item h4::before {
+    content: '';
+    width: 4px;
+    height: 1rem;
+    background: var(--primary-color);
+    border-radius: 2px;
+}
+
+.info-item p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+}
+
+.info-item ul {
+    list-style: none;
+    padding: 0;
+}
+
+.info-item li {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    padding: 0.375rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+}
+
+.info-item li::before {
+    content: '•';
+    position: absolute;
+    left: 0.5rem;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.info-item li strong {
+    color: var(--text-primary);
+}
+
+/* ==================== 响应式设计 - 新添加的样式 ==================== */
+@media (max-width: 768px) {
+    .tab-nav {
+        padding: 0 0.5rem;
+    }
+    
+    .tab-item {
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .tab-icon {
+        width: 1rem;
+        height: 1rem;
+    }
+    
+    .training-metrics-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .training-buttons {
+        flex-direction: column;
+    }
+    
+    .config-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .event-classes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .generation-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .spectrogram-container {
+        height: 200px;
+    }
+    
+    .chart-container {
+        height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tab-item {
+        padding: 0.75rem 0.75rem;
+        font-size: 0.8rem;
+    }
+    
+    .tab-item span:not(.tab-icon) {
+        display: none;
+    }
+    
+    .event-classes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================== 滚动条样式 - 日志容器 ==================== */
+.log-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.log-container::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 3px;
+}
+
+.log-container::-webkit-scrollbar-thumb {
+    background: var(--text-light);
+    border-radius: 3px;
+}
+
+.log-container::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}

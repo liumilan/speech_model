@@ -6,6 +6,7 @@
     <title>声音事件检测系统 - Sound Event Detection</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -27,159 +28,460 @@
             </div>
         </header>
 
+        <!-- 导航标签 -->
+        <nav class="tab-nav">
+            <div class="tab-item active" data-tab="detect">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M11 6V11L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                检测
+            </div>
+            <div class="tab-item" data-tab="training">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14.752 11.168L12.51 8.80402C12.2623 8.54304 11.8687 8.53083 11.6077 8.77849L8.79599 11.4285C8.60704 11.6041 8.60704 11.892 8.79599 12.0675L11.6077 14.7175C11.8687 14.9652 12.2623 14.953 12.51 14.692L14.752 12.328C14.9465 12.1225 14.9465 11.7853 14.752 11.5798V11.168Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                训练
+            </div>
+            <div class="tab-item" data-tab="data">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                数据
+            </div>
+        </nav>
+
         <!-- 主要内容区 -->
         <main class="main-content">
-            <!-- 上传区域 -->
-            <section class="upload-section">
-                <div class="card">
-                    <h2 class="section-title">
-                        <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 16V4M12 4L8 8M12 4L16 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M4 19V20C4 20.5523 4.44772 21 5 21H19C19.5523 21 20 20.5523 20 20V19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                        上传音频文件
-                    </h2>
-                    
-                    <div class="upload-area" id="uploadArea">
-                        <input type="file" id="audioFile" accept="audio/*" hidden>
-                        <div class="upload-content">
-                            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M7 16V17C7 18.6569 8.34315 20 10 20H14C15.6569 20 17 18.6569 17 17V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                <path d="M12 4V14M12 14L9 11M12 14L15 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M20 7H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                <path d="M20 10H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                <path d="M20 13H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <!-- 检测标签页 -->
+            <div class="tab-content active" id="tab-detect">
+                <!-- 上传区域 -->
+                <section class="upload-section">
+                    <div class="card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 16V4M12 4L8 8M12 4L16 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M4 19V20C4 20.5523 4.44772 21 5 21H19C19.5523 21 20 20.5523 20 20V19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                             </svg>
-                            <p class="upload-text">点击或拖拽音频文件到此处</p>
-                            <p class="upload-hint">支持格式: WAV, MP3, FLAC, OGG, M4A</p>
+                            上传音频文件
+                        </h2>
+                        
+                        <div class="upload-area" id="uploadArea">
+                            <input type="file" id="audioFile" accept="audio/*" hidden>
+                            <div class="upload-content">
+                                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7 16V17C7 18.6569 8.34315 20 10 20H14C15.6569 20 17 18.6569 17 17V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M12 4V14M12 14L9 11M12 14L15 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M20 7H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M20 10H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M20 13H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <p class="upload-text">点击或拖拽音频文件到此处</p>
+                                <p class="upload-hint">支持格式: WAV, MP3, FLAC, OGG, M4A</p>
+                            </div>
+                        </div>
+
+                        <!-- 文件信息 -->
+                        <div class="file-info" id="fileInfo" style="display: none;">
+                            <div class="file-details">
+                                <svg class="file-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 3H14L19 8V19C19 19.5523 18.5523 20 18 20H6C5.44772 20 5 19.5523 5 19V4C5 3.44772 5.44772 3 6 3H9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14 3V8H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8 13H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M8 16H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <div class="file-meta">
+                                    <span class="file-name" id="fileName"></span>
+                                    <span class="file-size" id="fileSize"></span>
+                                </div>
+                                <button class="btn-clear" id="btnClear" title="清除文件">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <!-- 音频播放器 -->
+                            <div class="audio-player" id="audioPlayer" style="display: none;">
+                                <audio id="audioPreview" controls>
+                                    您的浏览器不支持音频播放
+                                </audio>
+                            </div>
+                        </div>
+
+                        <!-- 检测按钮 -->
+                        <button class="btn-detect" id="btnDetect" disabled>
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11 6V11L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>开始检测</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 加载状态 -->
+                <section class="loading-section" id="loadingSection" style="display: none;">
+                    <div class="card">
+                        <div class="loading-content">
+                            <div class="spinner"></div>
+                            <p class="loading-text" id="loadingText">正在分析音频...</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 结果区域 -->
+                <section class="results-section" id="resultsSection" style="display: none;">
+                    <!-- 概览卡片 -->
+                    <div class="card overview-card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 19V6L15 3V16L9 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M15 16L18 14V5L15 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 19L6 17V8L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            检测结果概览
+                        </h2>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-value" id="statDuration">--</span>
+                                <span class="stat-label">音频时长 (秒)</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="statEvents">--</span>
+                                <span class="stat-label">检测到的事件数</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="statClasses">--</span>
+                                <span class="stat-label">涉及的类别数</span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- 文件信息 -->
-                    <div class="file-info" id="fileInfo" style="display: none;">
-                        <div class="file-details">
-                            <svg class="file-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M9 3H14L19 8V19C19 19.5523 18.5523 20 18 20H6C5.44772 20 5 19.5523 5 19V4C5 3.44772 5.44772 3 6 3H9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M14 3V8H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M8 13H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                <path d="M8 16H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <!-- 频谱图卡片 -->
+                    <div class="card spectrogram-card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 3V21H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7 16L11 11L15 13L19 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-                            <div class="file-meta">
-                                <span class="file-name" id="fileName"></span>
-                                <span class="file-size" id="fileSize"></span>
+                            梅尔频谱图 (Mel Spectrogram)
+                        </h2>
+                        
+                        <div class="spectrogram-container">
+                            <canvas id="spectrogramCanvas"></canvas>
+                            <div class="spectrogram-overlay" id="spectrogramOverlay">
+                                <!-- 事件标注将通过JS动态添加 -->
                             </div>
-                            <button class="btn-clear" id="btnClear" title="清除文件">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                </svg>
-                            </button>
                         </div>
                         
-                        <!-- 音频播放器 -->
-                        <div class="audio-player" id="audioPlayer" style="display: none;">
-                            <audio id="audioPreview" controls>
-                                您的浏览器不支持音频播放
-                            </audio>
+                        <div class="spectrogram-axes">
+                            <div class="freq-axis">
+                                <span class="axis-label">频率 (Hz)</span>
+                                <div class="freq-ticks" id="freqTicks"></div>
+                            </div>
+                            <div class="time-axis">
+                                <span class="axis-label">时间 (秒)</span>
+                                <div class="time-ticks" id="timeTicks"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 事件图例 -->
+                        <div class="event-legend" id="eventLegend" style="display: none;"></div>
+                    </div>
+
+                    <!-- 时间线可视化 -->
+                    <div class="card timeline-card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 8V12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            事件时间线
+                        </h2>
+                        
+                        <div class="timeline-container" id="timelineContainer">
+                            <!-- 时间轴将通过JS动态生成 -->
                         </div>
                     </div>
 
-                    <!-- 检测按钮 -->
-                    <button class="btn-detect" id="btnDetect" disabled>
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M11 6V11L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        <span>开始检测</span>
-                    </button>
-                </div>
-            </section>
-
-            <!-- 加载状态 -->
-            <section class="loading-section" id="loadingSection" style="display: none;">
-                <div class="card">
-                    <div class="loading-content">
-                        <div class="spinner"></div>
-                        <p class="loading-text" id="loadingText">正在分析音频...</p>
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    <!-- 事件列表 -->
+                    <div class="card events-card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 6H16M8 10H16M8 14H16M8 18H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            检测到的事件列表
+                        </h2>
+                        
+                        <div class="events-container" id="eventsContainer">
+                            <!-- 事件列表将通过JS动态生成 -->
                         </div>
                     </div>
-                </div>
-            </section>
 
-            <!-- 结果区域 -->
-            <section class="results-section" id="resultsSection" style="display: none;">
-                <!-- 概览卡片 -->
-                <div class="card overview-card">
-                    <h2 class="section-title">
-                        <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9 19V6L15 3V16L9 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M15 16L18 14V5L15 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M9 19L6 17V8L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        检测结果概览
-                    </h2>
-                    
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <span class="stat-value" id="statDuration">--</span>
-                            <span class="stat-label">音频时长 (秒)</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-value" id="statEvents">--</span>
-                            <span class="stat-label">检测到的事件数</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-value" id="statClasses">--</span>
-                            <span class="stat-label">涉及的类别数</span>
+                    <!-- 弱标签预测 -->
+                    <div class="card weak-predictions-card" id="weakPredictionsCard" style="display: none;">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 12L11 14L15 10M12 3C14.5035 3 16.927 3.84285 18.8284 5.74406C20.7299 7.64527 21.5727 10.0687 21.5727 12.5722C21.5727 15.0757 20.7299 17.4992 18.8284 19.4004C16.927 21.3016 14.5035 22.1444 12 22.1444C9.49646 22.1444 7.07299 21.3016 5.17157 19.4004C3.27015 17.4992 2.42729 15.0757 2.42729 12.5722C2.42729 10.0687 3.27015 7.64527 5.17157 5.74406C7.07299 3.84285 9.49646 3 12 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            音频级预测（弱标签）
+                        </h2>
+                        
+                        <div class="weak-predictions-container" id="weakPredictionsContainer">
+                            <!-- 弱标签预测将通过JS动态生成 -->
                         </div>
                     </div>
-                </div>
+                </section>
+            </div>
 
-                <!-- 时间线可视化 -->
-                <div class="card timeline-card">
-                    <h2 class="section-title">
-                        <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 8V12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        事件时间线
-                    </h2>
-                    
-                    <div class="timeline-container" id="timelineContainer">
-                        <!-- 时间轴将通过JS动态生成 -->
+            <!-- 训练标签页 -->
+            <div class="tab-content" id="tab-training">
+                <!-- 训练控制卡片 -->
+                <section class="training-control-section">
+                    <div class="card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14.752 11.168L12.51 8.80402C12.2623 8.54304 11.8687 8.53083 11.6077 8.77849L8.79599 11.4285C8.60704 11.6041 8.60704 11.892 8.79599 12.0675L11.6077 14.7175C11.8687 14.9652 12.2623 14.953 12.51 14.692L14.752 12.328C14.9465 12.1225 14.9465 11.7853 14.752 11.5798V11.168Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            训练控制
+                        </h2>
+                        
+                        <!-- 训练参数配置 -->
+                        <div class="training-config">
+                            <div class="config-row">
+                                <div class="config-item">
+                                    <label for="trainEpochs">训练轮数 (Epochs)</label>
+                                    <input type="number" id="trainEpochs" value="50" min="1" max="500">
+                                </div>
+                                <div class="config-item">
+                                    <label for="batchSize">批次大小 (Batch Size)</label>
+                                    <input type="number" id="batchSize" value="4" min="1" max="32">
+                                </div>
+                                <div class="config-item">
+                                    <label for="learningRate">学习率 (Learning Rate)</label>
+                                    <input type="number" id="learningRate" value="0.0001" min="0.00001" max="0.1" step="0.00001">
+                                </div>
+                            </div>
+                            
+                            <!-- 训练状态 -->
+                            <div class="training-status" id="trainingStatus" style="display: none;">
+                                <div class="status-row">
+                                    <span class="status-label">当前轮次:</span>
+                                    <span class="status-value" id="currentEpoch">0 / 0</span>
+                                </div>
+                                <div class="status-row">
+                                    <span class="status-label">训练损失:</span>
+                                    <span class="status-value" id="trainLoss">--</span>
+                                </div>
+                                <div class="status-row">
+                                    <span class="status-label">验证损失:</span>
+                                    <span class="status-value" id="valLoss">--</span>
+                                </div>
+                                <div class="status-row">
+                                    <span class="status-label">验证F1:</span>
+                                    <span class="status-value" id="valF1">--</span>
+                                </div>
+                            </div>
+                            
+                            <!-- 训练按钮 -->
+                            <div class="training-buttons">
+                                <button class="btn-train-start" id="btnTrainStart">
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                                    </svg>
+                                    开始训练
+                                </button>
+                                <button class="btn-train-stop" id="btnTrainStop" disabled>
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="6" y="6" width="12" height="12" fill="currentColor"/>
+                                    </svg>
+                                    停止训练
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- 事件列表 -->
-                <div class="card events-card">
-                    <h2 class="section-title">
-                        <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8 6H16M8 10H16M8 14H16M8 18H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                            <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
-                        </svg>
-                        检测到的事件列表
-                    </h2>
-                    
-                    <div class="events-container" id="eventsContainer">
-                        <!-- 事件列表将通过JS动态生成 -->
+                <!-- 训练指标卡片 -->
+                <section class="training-metrics-section">
+                    <div class="card chart-card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 3V21H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7 16L11 11L15 13L19 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            损失函数下降曲线
+                        </h2>
+                        <div class="chart-container">
+                            <canvas id="lossChart"></canvas>
+                        </div>
                     </div>
-                </div>
 
-                <!-- 弱标签预测 -->
-                <div class="card weak-predictions-card" id="weakPredictionsCard" style="display: none;">
-                    <h2 class="section-title">
-                        <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9 12L11 14L15 10M12 3C14.5035 3 16.927 3.84285 18.8284 5.74406C20.7299 7.64527 21.5727 10.0687 21.5727 12.5722C21.5727 15.0757 20.7299 17.4992 18.8284 19.4004C16.927 21.3016 14.5035 22.1444 12 22.1444C9.49646 22.1444 7.07299 21.3016 5.17157 19.4004C3.27015 17.4992 2.42729 15.0757 2.42729 12.5722C2.42729 10.0687 3.27015 7.64527 5.17157 5.74406C7.07299 3.84285 9.49646 3 12 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        音频级预测（弱标签）
-                    </h2>
-                    
-                    <div class="weak-predictions-container" id="weakPredictionsContainer">
-                        <!-- 弱标签预测将通过JS动态生成 -->
+                    <div class="card chart-card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 12L11 14L15 10M12 3C14.5035 3 16.927 3.84285 18.8284 5.74406C20.7299 7.64527 21.5727 10.0687 21.5727 12.5722C21.5727 15.0757 20.7299 17.4992 18.8284 19.4004C16.927 21.3016 14.5035 22.1444 12 22.1444C9.49646 22.1444 7.07299 21.3016 5.17157 19.4004C3.27015 17.4992 2.42729 15.0757 2.42729 12.5722C2.42729 10.0687 3.27015 7.64527 5.17157 5.74406C7.07299 3.84285 9.49646 3 12 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            F1分数提升曲线
+                        </h2>
+                        <div class="chart-container">
+                            <canvas id="f1Chart"></canvas>
+                        </div>
                     </div>
-                </div>
-            </section>
+
+                    <div class="card chart-card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 19V6L15 3V16L9 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M15 16L18 14V5L15 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 19L6 17V8L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            准确率与精确率召回率
+                        </h2>
+                        <div class="chart-container">
+                            <canvas id="accuracyChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 训练日志卡片 -->
+                <section class="training-log-section">
+                    <div class="card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 6H16M8 10H16M8 14H16M8 18H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            训练日志
+                        </h2>
+                        <div class="log-container" id="logContainer">
+                            <div class="log-empty">暂无训练日志</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TensorBoard模拟截图区域 -->
+                <section class="tensorboard-section">
+                    <div class="card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 16L8 12L12 14L16 10L20 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M4 20H20C20.5523 20 21 19.5523 21 19V5C21 4.44772 20.5523 4 20 4H4C3.44772 4 3 4.44772 3 5V19C3 19.5523 3.44772 20 4 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            TensorBoard 可视化模拟
+                        </h2>
+                        <div class="tensorboard-mock">
+                            <div class="tensorboard-header">
+                                <span class="tensorboard-title">TensorBoard</span>
+                                <span class="tensorboard-run">Run: training_2026-04-23</span>
+                            </div>
+                            <div class="tensorboard-tags">
+                                <span class="tag-item active">Scalars</span>
+                                <span class="tag-item">Images</span>
+                                <span class="tag-item">Graphs</span>
+                                <span class="tag-item">Distributions</span>
+                                <span class="tag-item">Histograms</span>
+                            </div>
+                            <div class="tensorboard-content">
+                                <div class="tensorboard-info">
+                                    <p>📊 训练指标可视化区域</p>
+                                    <p class="tensorboard-note">实际项目中可集成 TensorBoard 服务进行实时监控</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 数据标签页 -->
+            <div class="tab-content" id="tab-data">
+                <!-- 数据集信息卡片 -->
+                <section class="dataset-info-section">
+                    <div class="card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            数据集信息
+                        </h2>
+                        
+                        <div class="dataset-stats" id="datasetStats">
+                            <div class="loading-placeholder">加载中...</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 事件类别卡片 -->
+                <section class="event-classes-section">
+                    <div class="card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 7H17M7 12H17M7 17H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M19 3H5C3.89543 3 3 3.89543 3 5V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V5C21 3.89543 20.1046 3 19 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            支持的事件类别
+                        </h2>
+                        
+                        <div class="event-classes-grid" id="eventClassesGrid">
+                            <!-- 事件类别将通过JS动态加载 -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 数据生成说明 -->
+                <section class="data-generation-section">
+                    <div class="card">
+                        <h2 class="section-title">
+                            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 6V18M18 12H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M19 3H5C3.89543 3 3 3.89543 3 5V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V5C21 3.89543 20.1046 3 19 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            数据生成说明
+                        </h2>
+                        
+                        <div class="generation-info">
+                            <div class="info-item">
+                                <h4>模拟数据生成</h4>
+                                <p>系统已生成 100 个模拟音频样本，包含 16 种不同的声音事件类别。</p>
+                                <ul>
+                                    <li><strong>训练集:</strong> 70 个样本（30% 弱标签，40% 缺失标签）</li>
+                                    <li><strong>验证集:</strong> 15 个样本（强标签）</li>
+                                    <li><strong>测试集:</strong> 15 个样本（强标签）</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="info-item">
+                                <h4>异构数据模拟</h4>
+                                <p>模拟了两种类型的数据集：</p>
+                                <ul>
+                                    <li><strong>DESED-like:</strong> 10秒音频片段，家庭环境场景</li>
+                                    <li><strong>MAESTRO-like:</strong> 较长时间录音，多场景混合</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="info-item">
+                                <h4>半监督学习支持</h4>
+                                <p>支持 Mean Teacher 半监督学习框架：</p>
+                                <ul>
+                                    <li>有标签数据：强标签 + 弱标签混合</li>
+                                    <li>无标签数据：用于一致性约束</li>
+                                    <li>缺失标签：部分事件未标注</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
         </main>
 
         <!-- 页脚 -->
