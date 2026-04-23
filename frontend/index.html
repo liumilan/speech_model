@@ -263,12 +263,12 @@
                                     <input type="number" id="trainEpochs" value="50" min="1" max="500">
                                 </div>
                                 <div class="config-item">
-                                    <label for="batchSize">批次大小 (Batch Size)</label>
-                                    <input type="number" id="batchSize" value="4" min="1" max="32">
+                                    <label for="trainBatchSize">批次大小 (Batch Size)</label>
+                                    <input type="number" id="trainBatchSize" value="4" min="1" max="32">
                                 </div>
                                 <div class="config-item">
-                                    <label for="learningRate">学习率 (Learning Rate)</label>
-                                    <input type="number" id="learningRate" value="0.0001" min="0.00001" max="0.1" step="0.00001">
+                                    <label for="trainLearningRate">学习率 (Learning Rate)</label>
+                                    <input type="number" id="trainLearningRate" value="0.0001" min="0.00001" max="0.1" step="0.00001">
                                 </div>
                             </div>
                             
@@ -276,19 +276,19 @@
                             <div class="training-status" id="trainingStatus" style="display: none;">
                                 <div class="status-row">
                                     <span class="status-label">当前轮次:</span>
-                                    <span class="status-value" id="currentEpoch">0 / 0</span>
+                                    <span class="status-value"><span id="statusCurrentEpoch">0</span> / <span id="statusTotalEpochs">0</span></span>
                                 </div>
                                 <div class="status-row">
                                     <span class="status-label">训练损失:</span>
-                                    <span class="status-value" id="trainLoss">--</span>
+                                    <span class="status-value" id="statusCurrentLoss">--</span>
                                 </div>
                                 <div class="status-row">
                                     <span class="status-label">验证损失:</span>
-                                    <span class="status-value" id="valLoss">--</span>
+                                    <span class="status-value" id="statusValLoss">--</span>
                                 </div>
                                 <div class="status-row">
-                                    <span class="status-label">验证F1:</span>
-                                    <span class="status-value" id="valF1">--</span>
+                                    <span class="status-label">最佳F1:</span>
+                                    <span class="status-value" id="statusBestF1">--</span>
                                 </div>
                             </div>
                             

@@ -636,8 +636,12 @@ let trainingStatus;
 let statusCurrentEpoch;
 let statusTotalEpochs;
 let statusCurrentLoss;
+let statusValLoss;
 let statusBestF1;
 let logContainer;
+
+// 数据集相关DOM元素
+let datasetStatsContainer;
 
 // 图表相关
 let lossChart = null;
@@ -690,6 +694,10 @@ function switchTab(index) {
     // 如果切换到训练标签页，加载数据
     if (index === 1) {
         loadTrainingHistory();
+    }
+    // 如果切换到数据标签页，加载数据集信息
+    else if (index === 2) {
+        loadDatasetInfo();
     }
 }
 
@@ -845,6 +853,7 @@ function initTrainingControls() {
     statusCurrentEpoch = document.getElementById('statusCurrentEpoch');
     statusTotalEpochs = document.getElementById('statusTotalEpochs');
     statusCurrentLoss = document.getElementById('statusCurrentLoss');
+    statusValLoss = document.getElementById('statusValLoss');
     statusBestF1 = document.getElementById('statusBestF1');
     logContainer = document.getElementById('logContainer');
     
@@ -855,6 +864,11 @@ function initTrainingControls() {
     if (btnTrainStop) {
         btnTrainStop.addEventListener('click', stopTraining);
         btnTrainStop.disabled = true;
+    }
+    
+    // 显示训练状态区域
+    if (trainingStatus) {
+        trainingStatus.style.display = 'block';
     }
 }
 
@@ -934,16 +948,20 @@ async function updateTrainingStatus() {
             throw new Error('获取训练状态失败');
         }
         
-        const data = await response.json();
+        const result = await response.json();
+        
+        // 后端返回的数据结构: {status: 'success', training_status: {...}}
+        const data = result.training_status || result;
         
         // 更新状态显示
         if (statusCurrentEpoch) statusCurrentEpoch.textContent = data.current_epoch || 0;
         if (statusTotalEpochs) statusTotalEpochs.textContent = data.total_epochs || 100;
-        if (statusCurrentLoss) statusCurrentLoss.textContent = data.current_loss?.toFixed(4) || '-';
-        if (statusBestF1) statusBestF1.textContent = data.best_f1?.toFixed(4) || '-';
+        if (statusCurrentLoss) statusCurrentLoss.textContent = data.train_loss?.toFixed(4) || '-';
+        if (statusValLoss) statusValLoss.textContent = data.val_loss?.toFixed(4) || '-';
+        if (statusBestF1) statusBestF1.textContent = data.val_f1?.toFixed(4) || '-';
         
         // 检查训练是否完成
-        if (data.status === 'completed') {
+        if (data.status === 'completed' || (data.is_training === false && data.end_time)) {
             isTraining = false;
             updateTrainingUI(false);
             addLog('success', '训练已完成！');
@@ -1341,4 +1359,63 @@ function handleFileSelection(file) {
         const ctx = spectrogramCanvas.getContext('2d');
         drawEmptySpectrogram(ctx, spectrogramCanvas.width, spectrogramCanvas.height);
     }
+}
+
+// ==================== 数据集信息加载 ====================
+async function loadDatasetInfo() {
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/dataset/info`);
+        
+        if (!response.ok) {
+            throw new Error('获取数据集信息失败');
+        }
+        
+        const result = await response.json();
+        const data = result.dataset_info || result;
+        
+        renderDatasetStats(data);
+        
+    } catch (error) {
+        console.error('Load dataset info error:', error);
+        // 使用默认数据
+        renderDatasetStats({
+            synthetic_data_dir: 'data/synthetic',
+            models_dir: 'data/models',
+            train_samples: 70,
+            val_samples: 15,
+            test_samples: 15,
+            event_classes: EVENT_LABELS
+        });
+    }
+}
+
+function renderDatasetStats(data) {
+    const container = document.getElementById('datasetStats');
+    if (!container) return;
+    
+    const trainSamples = data.train_samples || 70;
+    const valSamples = data.val_samples || 15;
+    const testSamples = data.test_samples || 15;
+    const totalSamples = trainSamples + valSamples + testSamples;
+    
+    const html = `
+        <div class="dataset-stat-card">
+            <div class="dataset-stat-label">总样本数</div>
+            <div class="dataset-stat-value">${totalSamples}</div>
+        </div>
+        <div class="dataset-stat-card">
+            <div class="dataset-stat-label">训练集</div>
+            <div class="dataset-stat-value">${trainSamples}</div>
+        </div>
+        <div class="dataset-stat-card">
+            <div class="dataset-stat-label">验证集</div>
+            <div class="dataset-stat-value">${valSamples}</div>
+        </div>
+        <div class="dataset-stat-card">
+            <div class="dataset-stat-label">测试集</div>
+            <div class="dataset-stat-value">${testSamples}</div>
+        </div>
+    `;
+    
+    container.innerHTML = html;
 }
