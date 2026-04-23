@@ -919,6 +919,13 @@ def index():
 @app.route('/<path:path>')
 def static_file(path):
     """服务前端静态文件"""
+    # 不处理API请求 - 让Flask返回正确的404
+    if path.startswith('api/'):
+        return jsonify({
+            'status': 'error',
+            'message': f'API endpoint not found: /' + path
+        }), 404
+    
     frontend_dir = os.path.join(os.path.dirname(__file__), '..', '..', 'frontend')
     return send_from_directory(frontend_dir, path)
 
