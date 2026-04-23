@@ -1,0 +1,287 @@
+{
+  "val_0000.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "footsteps",
+        "start_time": 3.55842422638821,
+        "end_time": 5.166206662214025
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0001.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "footsteps",
+        "start_time": 3.961850271140081,
+        "end_time": 4.746394041415585
+      },
+      {
+        "label": "cat_meow",
+        "start_time": 3.797577071276078,
+        "end_time": 5.993792708176411
+      },
+      {
+        "label": "water_tap",
+        "start_time": 3.710122710371552,
+        "end_time": 4.32366611688262
+      },
+      {
+        "label": "vacuum_cleaner",
+        "start_time": 2.85769134785584,
+        "end_time": 3.3769090626055474
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0002.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "footsteps",
+        "start_time": 0.06709322452170835,
+        "end_time": 1.3873991143663111
+      },
+      {
+        "label": "car_horn",
+        "start_time": 3.444969554678098,
+        "end_time": 4.384206559367704
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0003.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "dog_bark",
+        "start_time": 3.3348537381652164,
+        "end_time": 5.6899570566013296
+      },
+      {
+        "label": "alarm",
+        "start_time": 2.9131366954846696,
+        "end_time": 3.6077932251740634
+      },
+      {
+        "label": "dishwasher",
+        "start_time": 5.434126005231456,
+        "end_time": 6.9451832164945415
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0004.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "speech",
+        "start_time": 3.280934548212488,
+        "end_time": 6.149970321529357
+      },
+      {
+        "label": "door_knock",
+        "start_time": 6.997884352143731,
+        "end_time": 7.982643617810982
+      },
+      {
+        "label": "dog_bark",
+        "start_time": 4.5855119480811375,
+        "end_time": 7.481070320574013
+      },
+      {
+        "label": "water_tap",
+        "start_time": 2.36591137854393,
+        "end_time": 3.1229226979883373
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0005.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "dog_bark",
+        "start_time": 4.472106506117486,
+        "end_time": 7.3503368575664405
+      },
+      {
+        "label": "vacuum_cleaner",
+        "start_time": 4.688280043210216,
+        "end_time": 6.59761875142984
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0006.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "cough",
+        "start_time": 4.125484771054626,
+        "end_time": 4.796200417294016
+      },
+      {
+        "label": "dog_bark",
+        "start_time": 0.4950626363507425,
+        "end_time": 1.6817468050661404
+      },
+      {
+        "label": "phone_ring",
+        "start_time": 3.9424876774301754,
+        "end_time": 5.218507303945953
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0007.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "dog_bark",
+        "start_time": 0.6371843840754882,
+        "end_time": 3.5806057154083613
+      },
+      {
+        "label": "cough",
+        "start_time": 4.955313150918588,
+        "end_time": 6.41651934237475
+      },
+      {
+        "label": "dishwasher",
+        "start_time": 0.313934415081083,
+        "end_time": 2.661237028784184
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0008.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "cough",
+        "start_time": 1.2537954604505877,
+        "end_time": 2.9428680303082615
+      },
+      {
+        "label": "laughter",
+        "start_time": 8.309051634533333,
+        "end_time": 9.067806327709311
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0009.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "door_knock",
+        "start_time": 6.653161645938755,
+        "end_time": 7.251016961440439
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0010.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "sneeze",
+        "start_time": 2.7913975337211294,
+        "end_time": 5.586239506513531
+      },
+      {
+        "label": "door_knock",
+        "start_time": 0.408595340364266,
+        "end_time": 2.6058396417632186
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0011.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "dog_bark",
+        "start_time": 3.1331384311914556,
+        "end_time": 5.028046462237461
+      },
+      {
+        "label": "door_knock",
+        "start_time": 7.108747669231489,
+        "end_time": 9.7376633191925
+      },
+      {
+        "label": "music",
+        "start_time": 0.7436295681827676,
+        "end_time": 1.6195628862717542
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0012.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "laughter",
+        "start_time": 1.0115821873650281,
+        "end_time": 3.166920079687978
+      },
+      {
+        "label": "cough",
+        "start_time": 5.191381351951738,
+        "end_time": 5.903178881961743
+      },
+      {
+        "label": "sneeze",
+        "start_time": 1.1090976207363439,
+        "end_time": 2.430289006370304
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0013.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "dishwasher",
+        "start_time": 0.15001506259883518,
+        "end_time": 1.9212362786558543
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  },
+  "val_0014.wav": {
+    "duration": 10.0,
+    "events": [
+      {
+        "label": "cough",
+        "start_time": 1.8767557024335626,
+        "end_time": 3.5924330046153807
+      },
+      {
+        "label": "water_tap",
+        "start_time": 7.859168723018393,
+        "end_time": 8.552081433770583
+      }
+    ],
+    "is_weakly_labeled": false,
+    "has_missing_labels": false
+  }
+}
