@@ -40,13 +40,6 @@ let currentFile = null;
 let currentResult = null;
 let eventColorMap = {};
 
-// 初始化
-document.addEventListener('DOMContentLoaded', () => {
-    initUploadArea();
-    initButtons();
-    checkAPIHealth();
-});
-
 // 检查API健康状态
 async function checkAPIHealth() {
     try {
@@ -137,6 +130,12 @@ function handleFileSelection(file) {
     
     // 隐藏之前的结果
     resultsSection.style.display = 'none';
+    
+    // 清空频谱图
+    if (spectrogramCanvas) {
+        const ctx = spectrogramCanvas.getContext('2d');
+        drawEmptySpectrogram(ctx, spectrogramCanvas.width, spectrogramCanvas.height);
+    }
 }
 
 // 清除文件
@@ -280,6 +279,12 @@ function displayResults(result) {
     
     // 滚动到结果区域
     resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    
+    // 新添加：显示频谱图
+    if (result.spectrogram) {
+        resizeSpectrogramCanvas();
+        drawSpectrogram(result.spectrogram, result.events);
+    }
 }
 
 // 构建事件颜色映射
@@ -652,8 +657,6 @@ let accuracyChart = null;
 let isTraining = false;
 let trainingInterval = null;
 
-// 初始化 - 扩展
-const originalInit = document.addEventListener;
 document.addEventListener('DOMContentLoaded', () => {
     initTabs();
     initUploadArea();
@@ -902,9 +905,17 @@ async function startTraining() {
             })
         });
         
+        // 检查响应类型
+        const contentType = response.headers.get('content-type');
+        if (!contentType || !contentType.includes('application/json')) {
+            const text = await response.text();
+            console.error('Non-JSON response:', text.substring(0, 200));
+            throw new Error(`服务器返回了非JSON响应。请检查后端服务器是否正常运行。状态码: ${response.status}`);
+        }
+        
         if (!response.ok) {
             const errorData = await response.json();
-            throw new Error(errorData.message || '启动训练失败');
+            throw new Error(errorData.message || `启动训练失败 (状态码: ${response.status})`);
         }
         
         const data = await response.json();
@@ -1331,34 +1342,6 @@ function renderEventClasses(classes) {
     });
     
     container.innerHTML = html;
-}
-
-// ==================== 扩展原有的检测功能 ====================
-const originalDisplayResults = displayResults;
-
-function displayResults(result) {
-    // 调用原有的显示逻辑
-    originalDisplayResults(result);
-    
-    // 新添加：显示频谱图
-    if (result.spectrogram) {
-        resizeSpectrogramCanvas();
-        drawSpectrogram(result.spectrogram, result.events);
-    }
-}
-
-// 扩展文件选择时显示频谱图
-const originalHandleFileSelection = handleFileSelection;
-
-function handleFileSelection(file) {
-    originalHandleFileSelection(file);
-    
-    // 尝试立即显示频谱图（通过API）
-    // 这会在检测时完成，这里先清空
-    if (spectrogramCanvas) {
-        const ctx = spectrogramCanvas.getContext('2d');
-        drawEmptySpectrogram(ctx, spectrogramCanvas.width, spectrogramCanvas.height);
-    }
 }
 
 // ==================== 数据集信息加载 ====================
